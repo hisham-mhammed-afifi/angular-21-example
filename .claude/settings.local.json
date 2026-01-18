@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(figma:implement-design)",
+      "Bash(claude mcp add:*)",
+      "mcp__figma__get_design_context",
+      "mcp__figma__get_screenshot",
+      "Bash(npm run build:*)"
+    ]
+  }
+}

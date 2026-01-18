@@ -1,0 +1,196 @@
+<nav class="sidebar" role="navigation" aria-label="Main navigation">
+  <!-- Logo Section -->
+  <button
+    type="button"
+    class="sidebar__logo"
+    (click)="onToggleClick()"
+    [attr.aria-expanded]="expanded()"
+    aria-label="Toggle sidebar"
+  >
+    @if (expanded()) {
+      <!-- Expanded Logo -->
+      <svg
+        class="sidebar__logo-icon"
+        width="57"
+        height="32"
+        viewBox="0 0 57 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M17.5 2H7.5C4.18629 2 1.5 4.68629 1.5 8V24C1.5 27.3137 4.18629 30 7.5 30H17.5C20.8137 30 23.5 27.3137 23.5 24V8C23.5 4.68629 20.8137 2 17.5 2Z"
+          stroke="currentColor"
+          stroke-width="2.5"
+        />
+        <circle cx="12.5" cy="16" r="4" fill="#E91E63" />
+        <path
+          d="M31 30L37 2H43L49 30"
+          stroke="#8001D5"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M33 22H47" stroke="#8001D5" stroke-width="2.5" stroke-linecap="round" />
+        <path
+          d="M51.5 2V24C51.5 27.3137 54.1863 30 57.5 30"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    } @else {
+      <!-- Collapsed Logo -->
+      <svg
+        class="sidebar__logo-icon sidebar__logo-icon--collapsed"
+        width="19"
+        height="58"
+        viewBox="0 0 19 58"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M17 2H2V16H17V2Z"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle cx="9.5" cy="9" r="3" fill="#E91E63" />
+        <path
+          d="M2 56L9.5 22L17 56"
+          stroke="#8001D5"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M4 48H15" stroke="#8001D5" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+    }
+  </button>
+
+  <!-- Workspace Selector (Expanded only) -->
+  @if (expanded()) {
+    <button
+      type="button"
+      class="sidebar__workspace"
+      (click)="onWorkspaceClick()"
+      aria-haspopup="listbox"
+      aria-label="Select workspace"
+    >
+      <div class="sidebar__workspace-avatar">
+        @if (hasWorkspaceAvatar()) {
+          <img [src]="workspaceAvatar()" [alt]="workspaceName()" class="sidebar__workspace-avatar-img" />
+        } @else {
+          <span class="sidebar__workspace-avatar-fallback">{{ workspaceInitial() }}</span>
+        }
+      </div>
+      <div class="sidebar__workspace-info">
+        <span class="sidebar__workspace-name">{{ workspaceName() }}</span>
+        <span class="sidebar__workspace-type">{{ workspaceType() }}</span>
+      </div>
+      <svg
+        class="sidebar__workspace-arrow"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M6 9L12 15L18 9"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  }
+
+  <!-- Main Navigation -->
+  <div class="sidebar__nav" role="list">
+    @for (item of mainNavItems(); track item.id) {
+      <button
+        type="button"
+        class="sidebar__item"
+        [class.sidebar__item--active]="isItemActive(item.id)"
+        [class.sidebar__item--disabled]="item.disabled"
+        [disabled]="item.disabled"
+        [attr.aria-current]="isItemActive(item.id) ? 'page' : null"
+        [attr.aria-label]="expanded() ? null : getItemAriaLabel(item)"
+        [attr.title]="expanded() ? null : item.label"
+        (click)="onItemClick(item.id)"
+        (mouseenter)="onItemMouseEnter(item.id)"
+        (mouseleave)="onItemMouseLeave()"
+        role="listitem"
+      >
+        <span class="sidebar__item-icon">
+          <app-sidebar-icon [name]="item.icon" />
+        </span>
+
+        @if (expanded()) {
+          <span class="sidebar__item-label">{{ item.label }}</span>
+
+          @if (item.badge) {
+            <span class="sidebar__item-badge" [attr.aria-label]="item.badge + ' notifications'">
+              {{ item.badge }}
+            </span>
+          }
+
+          @if (item.hasSubmenu) {
+            <svg
+              class="sidebar__item-arrow"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.5 5L12.5 10L7.5 15"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          }
+        }
+      </button>
+    } @empty {
+      <p class="sidebar__empty">No navigation items</p>
+    }
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="sidebar__nav sidebar__nav--bottom" role="list">
+    @for (item of bottomNavItems(); track item.id) {
+      <button
+        type="button"
+        class="sidebar__item"
+        [class.sidebar__item--active]="isItemActive(item.id)"
+        [class.sidebar__item--disabled]="item.disabled"
+        [disabled]="item.disabled"
+        [attr.aria-current]="isItemActive(item.id) ? 'page' : null"
+        [attr.aria-label]="expanded() ? null : getItemAriaLabel(item)"
+        [attr.title]="expanded() ? null : item.label"
+        (click)="onItemClick(item.id)"
+        (mouseenter)="onItemMouseEnter(item.id)"
+        (mouseleave)="onItemMouseLeave()"
+        role="listitem"
+      >
+        <span class="sidebar__item-icon">
+          <app-sidebar-icon [name]="item.icon" />
+        </span>
+
+        @if (expanded()) {
+          <span class="sidebar__item-label">{{ item.label }}</span>
+        }
+      </button>
+    }
+  </div>
+</nav>

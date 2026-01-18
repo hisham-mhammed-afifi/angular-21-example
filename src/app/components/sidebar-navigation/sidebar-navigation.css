@@ -1,0 +1,317 @@
+@reference "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:host {
+  /* Spacing */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+
+  /* Border Radius */
+  --radius-2xs: 2px;
+  --radius-xs: 4px;
+
+  /* Dimensions */
+  --sidebar-width-expanded: 256px;
+  --sidebar-width-collapsed: 72px;
+  --icon-size: 20px;
+  --avatar-size: 36px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease-in-out;
+
+  /* Light Theme (Default) */
+  --color-bg: #ffffff;
+  --color-border: #e1e8ea;
+  --color-border-light: #ecf1f4;
+  --color-hover: #f1f6f9;
+  --color-active-bg: #f1f6f9;
+  --color-text-primary: #0b1011;
+  --color-text-secondary: #29373a;
+  --color-text-tertiary: #5d696c;
+  --color-text-active: #8001d5;
+  --color-badge-bg: #f1f6f9;
+  --color-badge-border: #e1e8ea;
+
+  /* Component display */
+  display: block;
+  height: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK THEME
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:host(.sidebar--dark) {
+  --color-bg: #1a2426;
+  --color-border: #2d3b3e;
+  --color-border-light: #2d3b3e;
+  --color-hover: #243033;
+  --color-active-bg: #243033;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #c4cdd0;
+  --color-text-tertiary: #8a9699;
+  --color-text-active: #c77dff;
+  --color-badge-bg: #243033;
+  --color-badge-border: #2d3b3e;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE SIDEBAR STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sidebar {
+  @apply flex flex-col h-full;
+  background-color: var(--color-bg);
+  border-right: 1px solid var(--color-border);
+  transition: width var(--transition-normal);
+  font-family: 'Rubik', system-ui, sans-serif;
+}
+
+:host(.sidebar--expanded) .sidebar {
+  width: var(--sidebar-width-expanded);
+}
+
+:host(.sidebar--collapsed) .sidebar {
+  width: var(--sidebar-width-collapsed);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LOGO SECTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sidebar__logo {
+  @apply flex items-center shrink-0 cursor-pointer;
+  padding: var(--spacing-6) var(--spacing-4);
+  border: none;
+  border-bottom: 1px solid var(--color-border-light);
+  background: transparent;
+  color: var(--color-text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+:host(.sidebar--collapsed) .sidebar__logo {
+  @apply justify-center;
+  padding: 28px var(--spacing-2);
+}
+
+.sidebar__logo:hover {
+  background-color: var(--color-hover);
+}
+
+.sidebar__logo:focus-visible {
+  @apply outline-none;
+  box-shadow: inset 0 0 0 2px var(--color-text-active);
+}
+
+.sidebar__logo-icon {
+  @apply shrink-0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WORKSPACE SELECTOR
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sidebar__workspace {
+  @apply flex items-center w-full cursor-pointer shrink-0;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4) var(--spacing-3);
+  border: none;
+  border-bottom: 1px solid var(--color-border-light);
+  background-color: var(--color-bg);
+  transition: background-color var(--transition-fast);
+}
+
+.sidebar__workspace:hover {
+  background-color: var(--color-hover);
+}
+
+.sidebar__workspace:focus-visible {
+  @apply outline-none;
+  box-shadow: inset 0 0 0 2px var(--color-text-active);
+}
+
+.sidebar__workspace-avatar {
+  @apply shrink-0 overflow-hidden;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xs);
+}
+
+.sidebar__workspace-avatar-img {
+  @apply w-full h-full object-cover;
+}
+
+.sidebar__workspace-avatar-fallback {
+  @apply flex items-center justify-center w-full h-full text-sm font-medium text-white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.sidebar__workspace-info {
+  @apply flex flex-col items-start flex-1 min-w-0;
+}
+
+.sidebar__workspace-name {
+  @apply text-sm font-medium truncate w-full text-left;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+
+.sidebar__workspace-type {
+  @apply text-xs truncate w-full text-left;
+  line-height: 16px;
+  color: var(--color-text-tertiary);
+}
+
+.sidebar__workspace-arrow {
+  @apply shrink-0;
+  color: var(--color-text-tertiary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAVIGATION CONTAINER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sidebar__nav {
+  @apply flex flex-col flex-1 min-h-0 overflow-y-auto;
+  padding: var(--spacing-3);
+  gap: var(--spacing-1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.sidebar__nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar__nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar__nav::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 2px;
+}
+
+.sidebar__nav--bottom {
+  @apply flex-none;
+  border-top: 1px solid var(--color-border-light);
+  margin-top: auto;
+}
+
+.sidebar__empty {
+  @apply text-sm text-center py-4;
+  color: var(--color-text-tertiary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAVIGATION ITEMS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sidebar__item {
+  @apply flex items-center w-full cursor-pointer shrink-0;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+:host(.sidebar--collapsed) .sidebar__item {
+  @apply justify-center;
+  gap: 0;
+}
+
+.sidebar__item:hover:not(.sidebar__item--disabled) {
+  background-color: var(--color-hover);
+}
+
+.sidebar__item:focus-visible {
+  @apply outline-none;
+  box-shadow: 0 0 0 2px var(--color-text-active);
+}
+
+/* Active State */
+.sidebar__item--active {
+  background-color: var(--color-active-bg);
+}
+
+.sidebar__item--active .sidebar__item-icon {
+  color: var(--color-text-active);
+}
+
+.sidebar__item--active .sidebar__item-label {
+  color: var(--color-text-active);
+  font-weight: 500;
+}
+
+/* Disabled State */
+.sidebar__item--disabled {
+  @apply cursor-not-allowed;
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAVIGATION ITEM ELEMENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sidebar__item-icon {
+  @apply shrink-0 flex items-center justify-center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-fast);
+}
+
+.sidebar__item-label {
+  @apply flex-1 text-left truncate text-sm;
+  line-height: 20px;
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-fast);
+}
+
+.sidebar__item-badge {
+  @apply shrink-0 text-center text-xs font-medium;
+  line-height: 16px;
+  color: var(--color-text-secondary);
+  background-color: var(--color-badge-bg);
+  border: 1px solid var(--color-badge-border);
+  border-radius: var(--radius-2xs);
+  padding: 2px 6px;
+  min-width: 12px;
+}
+
+.sidebar__item-arrow {
+  @apply shrink-0;
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+/* RTL Support */
+:host-context([dir="rtl"]) .sidebar__item-arrow {
+  transform: scaleX(-1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar__logo,
+  .sidebar__workspace,
+  .sidebar__item,
+  .sidebar__item-icon,
+  .sidebar__item-label,
+  .sidebar__item-arrow {
+    transition: none;
+  }
+}
