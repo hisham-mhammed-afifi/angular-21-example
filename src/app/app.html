@@ -1,1 +1,13 @@
-<router-outlet />
+<div class="app-layout">
+  <app-sidebar
+    [workspace]="workspace()"
+    [mainNavItems]="mainNavItems()"
+    [bottomNavItems]="bottomNavItems()"
+    [collapsed]="sidebarCollapsed()"
+    (itemClicked)="onNavItemClicked($event)"
+    (workspaceClicked)="onWorkspaceClicked()"
+  />
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>

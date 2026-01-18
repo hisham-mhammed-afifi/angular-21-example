@@ -1,0 +1,110 @@
+<nav class="sidebar" role="navigation" aria-label="Main navigation">
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SECTION 1: LOGO
+       ════════════════════════════════════════════════════════════════════════ -->
+  <button type="button" class="sidebar__logo" aria-label="Home">
+    <img src="/assets/logo.svg" alt="Company Logo" class="sidebar__logo-img" />
+  </button>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SECTION 2: WORKSPACE INFO
+       ════════════════════════════════════════════════════════════════════════ -->
+  <button
+    type="button"
+    class="sidebar__workspace"
+    (click)="onWorkspaceClick()"
+    aria-label="Workspace settings">
+
+    <!-- Avatar -->
+    <div class="sidebar__workspace-avatar">
+      @if (workspace().avatar) {
+        <img
+          [src]="workspace().avatar"
+          [alt]="workspace().name"
+          class="sidebar__workspace-avatar-img"
+        />
+      } @else {
+        <span class="sidebar__workspace-initials">
+          {{ workspace().initials || workspace().name.charAt(0) }}
+        </span>
+      }
+    </div>
+
+    <!-- User Info -->
+    <div class="sidebar__workspace-info">
+      <span class="sidebar__workspace-name">{{ workspace().name }}</span>
+      <span class="sidebar__workspace-type">{{ workspace().type }}</span>
+    </div>
+
+    <!-- Dropdown Arrow -->
+    <svg class="sidebar__workspace-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SECTION 3: MAIN NAVIGATION
+       ════════════════════════════════════════════════════════════════════════ -->
+  <div class="sidebar__main-nav" role="list">
+    @for (item of mainNavItems(); track item.id) {
+      <button
+        type="button"
+        class="sidebar__nav-item"
+        [class.sidebar__nav-item--active]="item.active"
+        [disabled]="item.disabled"
+        (click)="onNavItemClick(item)"
+        role="listitem">
+
+        <!-- Icon -->
+        @if (item.iconUrl) {
+          <img [src]="item.iconUrl" [alt]="''" class="sidebar__nav-icon" aria-hidden="true" />
+        } @else {
+          <i class="sidebar__nav-icon" [class]="item.icon" aria-hidden="true"></i>
+        }
+
+        <!-- Label -->
+        <span class="sidebar__nav-label">{{ item.label }}</span>
+
+        <!-- Badge -->
+        @if (item.badge) {
+          <span class="sidebar__nav-badge" [attr.aria-label]="item.badge + ' notifications'">
+            {{ item.badge }}
+          </span>
+        }
+
+        <!-- Arrow for expandable items -->
+        @if (item.children?.length) {
+          <svg class="sidebar__nav-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        }
+      </button>
+    }
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SECTION 4: BOTTOM NAVIGATION
+       ════════════════════════════════════════════════════════════════════════ -->
+  <div class="sidebar__bottom-nav" role="list">
+    @for (item of bottomNavItems(); track item.id) {
+      <button
+        type="button"
+        class="sidebar__nav-item"
+        [disabled]="item.disabled"
+        (click)="onNavItemClick(item)"
+        role="listitem">
+
+        <!-- Icon -->
+        @if (item.iconUrl) {
+          <img [src]="item.iconUrl" [alt]="''" class="sidebar__nav-icon" aria-hidden="true" />
+        } @else {
+          <i class="sidebar__nav-icon" [class]="item.icon" aria-hidden="true"></i>
+        }
+
+        <!-- Label -->
+        <span class="sidebar__nav-label">{{ item.label }}</span>
+      </button>
+    }
+  </div>
+</nav>
